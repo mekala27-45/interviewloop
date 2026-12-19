@@ -1,0 +1,97 @@
+{
+  "id": "af21916d-e83",
+  "category": "system-design",
+  "state": "completed",
+  "startedAt": "2026-12-19T16:47:50.045Z",
+  "completedAt": "2026-12-19T16:47:50.051Z",
+  "entries": [
+    {
+      "questionId": "sd-url-shortener",
+      "category": "system-design",
+      "answer": "This is read heavy, so I would design for low latency redirects and high availability at 100 million requests per day. Keys use base62 encoding of a counter, stored in a key value store like dynamodb, with a collision check and ttl expiry for temporary links. A load balancer fronts stateless servers, redis cache absorbs hot links, and sharding by key spreads writes while replica reads scale out. However the main tradeoff is cache staleness against latency, and the bottleneck under failure is the counter, so I would preallocate key ranges per server as failover.",
+      "score": {
+        "questionId": "sd-url-shortener",
+        "overall": 4.84,
+        "criterionScores": {
+          "requirements": 4.84,
+          "data-model": 4.84,
+          "scaling": 4.84,
+          "tradeoffs": 4.84
+        },
+        "evidence": {
+          "requirements": [
+            "This is read heavy, so I would design for low latency redirects and high availability at 100 million requests per day.",
+            "However the main tradeoff is cache staleness against latency, and the bottleneck under failure is the counter, so I would preallocate key ranges per server as failover."
+          ],
+          "data-model": [
+            "Keys use base62 encoding of a counter, stored in a key value store like dynamodb, with a collision check and ttl expiry for temporary links."
+          ],
+          "scaling": [
+            "A load balancer fronts stateless servers, redis cache absorbs hot links, and sharding by key spreads writes while replica reads scale out.",
+            "However the main tradeoff is cache staleness against latency, and the bottleneck under failure is the counter, so I would preallocate key ranges per server as failover."
+          ],
+          "tradeoffs": [
+            "However the main tradeoff is cache staleness against latency, and the bottleneck under failure is the counter, so I would preallocate key ranges per server as failover."
+          ]
+        },
+        "weakCriteria": [],
+        "structure": {
+          "quantified": 0.5,
+          "tradeoffs": 1,
+          "specificity": 1,
+          "length": 1
+        },
+        "flags": [],
+        "wordCount": 95
+      },
+      "followups": []
+    },
+    {
+      "questionId": "sd-rate-limiter",
+      "category": "system-design",
+      "answer": "Each api key gets a limit, with burst allowance so normal clients are not punished. I would use a token bucket because the window behavior is smooth and the counter refills steadily. That should handle most cases for a public api with thousands of clients and keep things fair overall.",
+      "score": {
+        "questionId": "sd-rate-limiter",
+        "overall": 2.13,
+        "criterionScores": {
+          "requirements": 4.26,
+          "algorithm": 4.26,
+          "distributed-state": 0,
+          "tradeoffs": 0
+        },
+        "evidence": {
+          "requirements": [
+            "Each api key gets a limit, with burst allowance so normal clients are not punished.",
+            "That should handle most cases for a public api with thousands of clients and keep things fair overall."
+          ],
+          "algorithm": [
+            "I would use a token bucket because the window behavior is smooth and the counter refills steadily."
+          ],
+          "distributed-state": [],
+          "tradeoffs": []
+        },
+        "weakCriteria": [
+          "distributed-state",
+          "tradeoffs"
+        ],
+        "structure": {
+          "quantified": 0,
+          "tradeoffs": 0,
+          "specificity": 0.25,
+          "length": 1
+        },
+        "flags": [],
+        "wordCount": 50
+      },
+      "followups": [
+        {
+          "questionId": "sd-rate-limiter",
+          "criterion": "distributed-state",
+          "depth": "clarify",
+          "prompt": "Clarify this part: With many API servers, where does the counter live and how do you avoid race conditions?",
+          "reason": "criterion distributed-state scored 0.00 of 5"
+        }
+      ]
+    }
+  ]
+}

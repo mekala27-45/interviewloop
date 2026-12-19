@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+*.log
+sessions/
+.DS_Store

@@ -1,0 +1,1 @@
+{"description":"Interview practice with rubric scoring, adaptive follow up questions, and progress tracking across sessions.","engines":{"node":">=22"},"license":"MIT","name":"interviewloop","scripts":{"demo":"node src/cli.ts demo","eval":"node src/cli.ts eval","test":"node --test"},"type":"module","version":"0.1.0"}
