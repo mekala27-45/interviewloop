@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interviewloop live demo</title>
+<style>
+  :root { color-scheme: light dark; --bg:#eef2ff; --card:#ffffff; --ink:#141b2d; --muted:#55637a; --line:#dde4f2; --accent:#4f46e5; --accent2:#db2777; --good:#15803d; --shadow:0 18px 45px rgba(49,46,129,.14); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1020; --card:#151c30; --ink:#eef2ff; --muted:#a5b4cf; --line:#273356; --accent:#818cf8; --accent2:#f472b6; --good:#4ade80; --shadow:0 18px 45px rgba(0,0,0,.45); } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(900px 480px at 85% -10%, rgba(219,39,119,.22), transparent 60%), radial-gradient(900px 520px at -10% 0%, rgba(79,70,229,.28), transparent 60%), var(--bg); color:var(--ink); }
+  main { max-width:1020px; margin:0 auto; padding:26px 16px 52px; }
+  .hero { border-radius:26px; padding:34px 30px; color:#fff; background:linear-gradient(120deg,#312e81,#4f46e5 45%,#db2777); box-shadow:var(--shadow); position:relative; overflow:hidden; animation:rise .6s ease both; }
+  .hero::after { content:""; position:absolute; width:340px; height:340px; border-radius:50%; right:-110px; top:-150px; background:rgba(255,255,255,.16); animation:float 7s ease-in-out infinite; }
+  .hero h1 { margin:0 0 8px; font-size:clamp(32px,6vw,52px); letter-spacing:-.03em; position:relative; z-index:1; }
+  .hero p { margin:0; max-width:640px; line-height:1.6; color:#e0e7ff; position:relative; z-index:1; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0; }
+  @media (max-width:640px){ .stats{grid-template-columns:1fr;} }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow); animation:rise .6s ease both; }
+  .stat b { display:block; font-size:26px; letter-spacing:-.02em; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat span { color:var(--muted); font-size:13px; line-height:1.45; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow); animation:rise .6s ease both; transition:transform .2s ease; }
+  .card:hover { transform:translateY(-3px); }
+  .card h2 { margin:0 0 12px; font-size:17px; }
+  .q { font-weight:650; line-height:1.45; margin:0 0 12px; }
+  textarea { width:100%; min-height:170px; resize:vertical; padding:13px; border:1.5px solid var(--line); border-radius:14px; background:transparent; color:var(--ink); font:inherit; line-height:1.55; }
+  textarea:focus { outline:3px solid rgba(99,102,241,.45); border-color:var(--accent); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button { border:1.5px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:9px 15px; font:inherit; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; }
+  button:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(79,70,229,.22); }
+  button:active { transform:scale(.97); }
+  button:focus-visible, a:focus-visible { outline:3px solid rgba(219,39,119,.55); outline-offset:2px; }
+  button.primary { background:linear-gradient(90deg,var(--accent),var(--accent2)); border-color:transparent; color:#fff; font-weight:700; }
+  .score { font-size:46px; font-weight:850; letter-spacing:-.03em; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .score small { font-size:16px; font-weight:600; -webkit-text-fill-color:var(--muted); }
+  .crit { margin:15px 0; }
+  .crit-head { display:flex; justify-content:space-between; gap:10px; font-size:14px; margin-bottom:6px; }
+  .bar { height:10px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .5s cubic-bezier(.22,1,.36,1); }
+  .evidence { color:var(--muted); font-size:13px; line-height:1.55; margin:6px 0 0; }
+  .evidence b { color:var(--ink); font-weight:650; }
+  .follow { border-left:4px solid var(--accent2); padding:4px 0 4px 14px; line-height:1.55; }
+  .tag { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent2); margin-bottom:6px; }
+  .ladder { display:flex; gap:8px; margin:14px 0 4px; }
+  .rung { flex:1; text-align:center; font-size:13px; padding:9px 4px; border:1.5px solid var(--line); border-radius:12px; color:var(--muted); transition:all .25s ease; }
+  .rung.on { border-color:transparent; color:#fff; font-weight:750; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:translateY(-2px); }
+  .chart { display:flex; align-items:flex-end; gap:10px; height:138px; padding-top:10px; border-bottom:1.5px solid var(--line); }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+  .col i { display:block; width:100%; max-width:46px; border-radius:10px 10px 0 0; background:linear-gradient(180deg,var(--accent2),var(--accent)); transition:height .5s cubic-bezier(.22,1,.36,1); }
+  .col span { font-size:12px; color:var(--muted); }
+  .note { color:var(--muted); font-size:13px; line-height:1.55; }
+  footer { margin-top:24px; color:var(--muted); font-size:13px; line-height:1.6; text-align:center; }
+  a { color:var(--accent); font-weight:650; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(22px); } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>interviewloop</h1>
+    <p>Live demo with sample data. Score an answer against a rubric, see the exact sentences that earned credit, get a follow up aimed at the weakest criterion, and watch progress across sessions. Everything runs in this page.</p>
+  </header>
+  <section class="stats" aria-label="Highlights">
+    <div class="stat"><b>4 criteria</b><span>Weighted rubric with evidence spans for every score</span></div>
+    <div class="stat"><b>3 step ladder</b><span>Clarify, probe, then challenge on the weakest area</span></div>
+    <div class="stat"><b>1.000</b><span>Ordering, targeting, and refusal accuracy in evaluation</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Question</h2>
+      <p class="q">Design a URL shortener that serves 100 million redirects a day.</p>
+      <label for="answer" class="note">Your answer</label>
+      <textarea id="answer"></textarea>
+      <div class="row">
+        <button id="weak" type="button">Load weak answer</button>
+        <button id="strong" type="button">Load strong answer</button>
+        <button id="score" class="primary" type="button">Score answer</button>
+      </div>
+      <p class="note">Edit the text freely, then score again. Scores come from evidence signals in the answer, the same idea the command line tool uses.</p>
+    </section>
+
+    <section class="card">
+      <h2>Rubric score</h2>
+      <div class="score"><span id="total">0.00</span> <small>of 5</small></div>
+      <div id="criteria"></div>
+    </section>
+
+    <section class="card">
+      <h2>Adaptive follow up</h2>
+      <div class="follow">
+        <span class="tag" id="followTag">Clarify</span>
+        <div id="followText">Score an answer to get a follow up.</div>
+        <p class="evidence" id="followWhy"></p>
+      </div>
+      <div class="ladder">
+        <div class="rung" id="rung-clarify">Clarify</div>
+        <div class="rung" id="rung-probe">Probe</div>
+        <div class="rung" id="rung-challenge">Challenge</div>
+      </div>
+      <p class="note">Weakest criterion first. A missing criterion starts at clarify, a partial one at probe, and repeated weakness climbs to challenge.</p>
+    </section>
+
+    <section class="card">
+      <h2>Progress across sessions</h2>
+      <div class="chart" id="chart"></div>
+      <p class="note" id="progressNote"></p>
+      <div class="row">
+        <button id="addSession" type="button">Add current score as a session</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Sample data only. The full tool runs locally with sessions saved as plain JSON files.
+    Source: <a href="https://github.com/mekala27-45/interviewloop">github.com/mekala27-45/interviewloop</a>
+  </footer>
+</main>
+
+<script>
+"use strict";
+var RUBRIC = [
+  { id: "requirements", label: "Requirements and scale", signals: ["100 million", "per day", "read heavy", "latency", "availability", "estimate"],
+    follow: { clarify: "What scale and latency targets are you designing for?", probe: "How did you estimate read and write volume from the daily redirect count?", challenge: "Traffic spikes tenfold for one hour. Which requirement breaks first, and what changes?" } },
+  { id: "data-model", label: "Data model and storage", signals: ["key value", "database", "index", "shard", "partition", "schema", "counter"],
+    follow: { clarify: "Where do the short code mappings live?", probe: "How do you generate short codes without collisions at this volume?", challenge: "One storage shard is lost. What happens to redirects, and how do you recover?" } },
+  { id: "distributed-state", label: "Caching and distributed state", signals: ["cache", "redis", "cdn", "replica", "consistent hashing", "hot key"],
+    follow: { clarify: "How do redirects stay fast when the same link goes viral?", probe: "Where does caching sit, and how do stale entries expire?", challenge: "A hot key overloads one cache node. How do you spread that load?" } },
+  { id: "tradeoffs", label: "Tradeoffs and failure modes", signals: ["tradeoff", "bottleneck", "failure", "rate limit", "abuse", "monitoring", "fallback"],
+    follow: { clarify: "What is the main tradeoff in your design?", probe: "Which component fails first under load, and how would you notice?", challenge: "Defend your design against a rate limiting and abuse review. What changes?" } }
+];
+var WEAK = "I would build a web app with a database table that stores the long URL and a short code. When a user visits the short link, the app looks up the code and redirects. I would use a counter to make codes unique and add a nice frontend for creating links.";
+var STRONG = "Start with requirements: 100 million redirects a day is about 1,200 reads per second on average, read heavy, with low latency and high availability targets. I estimate writes are far lower, maybe a few hundred new links per second. Store mappings in a key value database with the short code as the primary key and an index on the long URL. Generate codes from a counter encoded in base62, and shard by code hash so partitions scale evenly. Put a redis cache and a cdn in front of redirects, since popular links repeat often. Use consistent hashing across cache replicas and watch for a hot key when a link goes viral. The main tradeoff is cache freshness against redirect speed, so entries expire quickly and fall back to the database. Add rate limit checks against abuse, monitoring on redirect latency, and a fallback page if storage is down. The likely bottleneck is the counter service, so preallocate code ranges per server.";
+var attempts = {};
+var sessions = [2.13, 2.61, 3.04, 3.48, 3.92];
+var lastTotal = 0;
+
+function sentences(text) {
+  return text.split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+}
+function scoreAnswer(text) {
+  var lower = text.toLowerCase();
+  var parts = sentences(text);
+  return RUBRIC.map(function (c) {
+    var hits = c.signals.filter(function (s) { return lower.indexOf(s) !== -1; });
+    var score = Math.min(5, (hits.length / c.signals.length) * 5);
+    if (hits.length > 0 && /\d/.test(text)) score = Math.min(5, score + 0.2);
+    var evidence = parts.filter(function (p) {
+      var pl = p.toLowerCase();
+      return hits.some(function (h) { return pl.indexOf(h) !== -1; });
+    }).slice(0, 2);
+    return { criterion: c, hits: hits, score: score, evidence: evidence };
+  });
+}
+function render() {
+  var text = document.getElementById("answer").value;
+  var results = scoreAnswer(text);
+  var total = results.reduce(function (a, r) { return a + r.score; }, 0) / results.length;
+  if (text.trim().length === 0) total = 0;
+  lastTotal = total;
+  document.getElementById("total").textContent = total.toFixed(2);
+  document.getElementById("criteria").innerHTML = results.map(function (r) {
+    var pct = Math.round((r.score / 5) * 100);
+    var ev = r.evidence.length
+      ? "<b>Evidence:</b> " + r.evidence.map(escapeHtml).join(" ")
+      : "No evidence found in the answer yet.";
+    return '<div class="crit"><div class="crit-head"><span>' + r.criterion.label + '</span><b>' +
+      r.score.toFixed(2) + ' of 5</b></div><div class="bar"><i style="width:' + pct +
+      '%"></i></div><p class="evidence">' + ev + "</p></div>";
+  }).join("");
+
+  var weakest = results.slice().sort(function (a, b) { return a.score - b.score; })[0];
+  var rungs = ["clarify", "probe", "challenge"];
+  rungs.forEach(function (r) { document.getElementById("rung-" + r).className = "rung"; });
+  if (weakest.score >= 4) {
+    document.getElementById("followTag").textContent = "No follow up needed";
+    document.getElementById("followText").textContent = "Every criterion has solid evidence. Move to the next question.";
+    document.getElementById("followWhy").textContent = "Weakest criterion is " + weakest.criterion.id + " at " + weakest.score.toFixed(2) + " of 5.";
+    return;
+  }
+  attempts[weakest.criterion.id] = (attempts[weakest.criterion.id] || 0) + 1;
+  var start = weakest.score === 0 ? 0 : 1;
+  var rung = rungs[Math.min(2, start + attempts[weakest.criterion.id] - 1)];
+  document.getElementById("rung-" + rung).className = "rung on";
+  document.getElementById("followTag").textContent = rung + " on " + weakest.criterion.id;
+  document.getElementById("followText").textContent = weakest.criterion.follow[rung];
+  document.getElementById("followWhy").textContent = "Reason: criterion " + weakest.criterion.id +
+    " scored " + weakest.score.toFixed(2) + " of 5, the weakest in this answer.";
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+function renderChart() {
+  document.getElementById("chart").innerHTML = sessions.map(function (v, i) {
+    return '<div class="col"><span>' + v.toFixed(2) + '</span><i style="height:' +
+      Math.round((v / 5) * 92) + 'px"></i><span>S' + (i + 1) + "</span></div>";
+  }).join("");
+  var half = Math.floor(sessions.length / 2);
+  var first = sessions.slice(0, half), second = sessions.slice(half);
+  var avg = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; };
+  var delta = avg(second) - avg(first);
+  document.getElementById("progressNote").textContent =
+    "Session average moved from " + avg(first).toFixed(2) + " to " + avg(second).toFixed(2) +
+    " of 5, a change of " + (delta >= 0 ? "+" : "") + delta.toFixed(2) +
+    ". Practice plan points at the weakest criterion first.";
+}
+document.getElementById("weak").addEventListener("click", function () {
+  document.getElementById("answer").value = WEAK; attempts = {}; render();
+});
+document.getElementById("strong").addEventListener("click", function () {
+  document.getElementById("answer").value = STRONG; attempts = {}; render();
+});
+document.getElementById("score").addEventListener("click", render);
+document.getElementById("addSession").addEventListener("click", function () {
+  sessions.push(Math.round(lastTotal * 100) / 100); renderChart();
+});
+document.getElementById("answer").value = WEAK;
+render();
+renderChart();
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Interview practice with rubric scoring, adaptive follow up questions, and progress tracking across sessions. Weak answers trigger targeted follow ups. Progress is tracked with evidence, not vibes.
 
+Live demo: https://mekala27-45.github.io/interviewloop/
+
 ## Problem and user
 
 Candidates preparing for technical and behavioral interviews often practice by reading question lists and rating themselves by feel. Feel is a bad instrument. The same answer sounds strong on a confident day and weak on a tired one, and the specific gap (say, never discussing failure modes) stays invisible until a real interviewer probes it.
