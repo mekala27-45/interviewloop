@@ -1,0 +1,155 @@
+:root {
+  color-scheme: dark;
+  --ink: #f9f2ed;
+  --soft: #c3b8cd;
+  --accent: #ffab93;
+  --line: #514358;
+  --night: #1b1423;
+  --panel: #281f33;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: var(--night);
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+button, textarea, select { color: inherit; font: inherit }
+button, select, summary, a { cursor: pointer }
+button { background: none; border: 0; padding: 0; min-height: 44px; font-weight: 600 }
+button:hover, summary:hover, a:hover { color: var(--accent) }
+button:disabled { opacity: .55; cursor: default }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+a { color: var(--ink); text-underline-offset: .25em }
+[tabindex="-1"]:focus { outline: none }
+.studio { width: min(1190px, 90%); min-height: 100svh; margin: auto; display: flex; flex-direction: column }
+header, nav, footer, .brand, .line, .navigation, .actions, .eyebrow, .modes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header, footer, .line, .eyebrow { justify-content: space-between }
+header { padding: 1.45rem 0; border-bottom: 1px solid var(--line) }
+.brand { font-size: 1.35rem; letter-spacing: -.04em; font-weight: 700; gap: .45rem }
+.brand svg, .eyebrow, .navigation span, #flags, #change { color: var(--accent) }
+nav { font-size: .9rem; gap: 2rem }
+#count { margin-left: .25em; font-variant-numeric: tabular-nums; color: var(--accent) }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: start;
+  column-gap: clamp(2.5rem, 7vw, 7rem);
+  padding: clamp(3rem, 8vh, 7rem) 0;
+  margin: auto 0;
+}
+.prompt { align-self: start }
+.eyebrow {
+  font: 600 .78rem/1.4 ui-monospace, "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+select {
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: .5rem;
+  color: var(--ink);
+  min-height: 44px;
+  max-width: 100%;
+  font: 500 .9rem/1.5 system-ui, sans-serif;
+  text-transform: none;
+}
+#category { color: var(--soft); font-weight: 500 }
+.quote { color: var(--accent); font: 7rem/.9 var(--serif); margin-top: 1.8rem; height: 3.3rem }
+h1 { font: 400 clamp(2.25rem, 3.9vw, 3.7rem)/1.08 var(--serif); letter-spacing: -.034em; text-wrap: pretty }
+.navigation { margin: 1.85rem 0 1.35rem; font-size: .93rem }
+#prev { width: 44px; border: 1px solid var(--line); border-radius: 50%; font-size: 1.3rem }
+#next span { margin-left: .3rem }
+#steps { display: flex; flex: 1; gap: 4px; align-items: center }
+#steps i { background: var(--line); flex: 1; height: 3px }
+#steps i.active { height: 7px; background: var(--accent) }
+.intro { max-width: 45ch; line-height: 1.65; color: var(--soft) }
+.workspace { overflow-wrap: anywhere }
+.modes { margin-bottom: 1.1rem; gap: clamp(.75rem, 2vw, 1.8rem); font-size: .93rem }
+.modes button { border-bottom: 2px solid transparent; color: var(--soft); font-weight: 500 }
+.modes button[aria-pressed=true] { color: var(--accent); border-color: currentColor; font-weight: 650 }
+.panel, dialog {
+  padding: clamp(1.1rem, 2.2vw, 1.9rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.line { flex-wrap: wrap; font-weight: 600; gap: .55rem }
+.small { color: var(--soft); font-size: .85rem; font-weight: 400 }
+#sample, #coach { margin-bottom: 1rem }
+#coach { border-bottom: 1px solid var(--line); padding-bottom: 1rem }
+#follow { font: 1.36rem/1.35 var(--serif); margin: .5rem 0 }
+textarea {
+  display: block;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  resize: vertical;
+  background: transparent;
+  padding: .6rem .1rem;
+  margin: .8rem 0 1rem;
+  width: 100%;
+  min-height: 9rem;
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  caret-color: var(--accent);
+}
+textarea::placeholder { color: #b4a7c1; opacity: 1 }
+textarea:focus { outline: 0; border-color: var(--accent) }
+.actions { flex-wrap: wrap; gap: .5rem 1rem }
+.primary { background: var(--accent); color: #26162a; padding: .7rem 1.15rem; border-radius: .6rem; font-size: .95rem }
+.primary:hover:enabled { color: #26162a; background: #ffc9b9 }
+.primary span { padding-left: .5rem }
+.privacy, #review > p:not(:empty) { margin-top: .85rem }
+h2 { font: 400 2rem/1.2 var(--serif); letter-spacing: -.025em }
+#flags, #criteria { font-size: .92rem }
+#criteria { margin-top: 1.2rem }
+details { border-top: 1px solid var(--line); padding: .25rem 0 }
+details:last-child { border-bottom: 1px solid var(--line) }
+summary { padding: .75rem 0 }
+summary::marker { color: var(--accent) }
+summary strong { float: right; margin-left: .5rem; font-variant-numeric: tabular-nums }
+details > p { margin-bottom: .75rem }
+blockquote { margin: .75rem 0; padding-left: .85rem; border-left: 2px solid var(--accent); line-height: 1.55 }
+mark { background: #673e46; color: #ffdecd }
+footer { font-size: .83rem; color: var(--soft); padding: 1.3rem 0; border-top: 1px solid var(--line); flex-wrap: wrap }
+dialog { width: min(90%, 34rem); color: var(--ink); max-height: 85svh }
+dialog::backdrop { background: #110c19cc }
+dialog form { float: right; margin-left: 1rem; color: var(--accent) }
+dialog p { margin-top: 1rem; color: var(--soft) }
+ol { padding-left: 1.7rem }
+li { margin-top: 1rem }
+li strong { float: right; margin-left: .5rem }
+meter { display: block; width: 100%; margin-top: .3rem; accent-color: var(--accent) }
+@media(max-width: 810px) {
+  .studio { max-width: 38rem }
+  main { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; padding: 1.6rem 0 2rem }
+  header { padding: .9rem 0; gap: .25rem; flex-wrap: wrap }
+  .brand { font-size: 1.1rem; gap: .25rem }
+  .brand svg { width: 32px }
+  nav { gap: .8rem; font-size: .8rem }
+  h1 { font-size: clamp(1.8rem, 7vw, 2.5rem) }
+  .quote { font-size: 4.7rem; margin-top: 1.1rem; height: 2.3rem }
+  .navigation { margin: 1rem 0 .5rem }
+  .intro { display: none }
+  textarea { height: 10rem; font-size: 1rem }
+  .modes { justify-content: space-between; font-size: .82rem; margin-bottom: .75rem }
+  .actions .small { display: none }
+  .actions button { width: 100% }
+}
+@media(max-width: 430px) {
+  header { align-items: start }
+  nav { width: 100%; justify-content: space-between }
+  .eyebrow { font-size: .68rem }
+  select { font-size: .8rem; max-width: 55% }
+  .modes { gap: .45rem }
+}
